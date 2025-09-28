@@ -1,20 +1,22 @@
 # AWS EC2 Cluster Setup Guide
 
 Launch and configure a 4-node EC2 cluster (1 master + 3 slaves) with passwordless SSH access.
-* <span style = "background-color: #FFD580">AWS Management Console</span>
-* <span style = "background-color: lightgreen">AWS Management Console</span>
-* <span style = "background-color: lightblue">AWS Management Console</span>
-
+* <span style="background-color: #FFD580">AWS Management Console</span>
+* <span style="background-color: lightgreen">Local Machine</span>
+* <span style="background-color: lightblue">Virtual Cluster</span>
+    - <span style="background-color: pink">Master Node</span>
+    - <span style="background-color: #D8BFD8">Slave Nodes</span>
 
 | Step | Goal | Action |
 |------|------|--------|
-| 1 | Create a cluster | <span style="background-color: #FFD580"> Launch 4 EC2 instances: 1 master + 3 slaves (Ubuntu Server AMI - Free tier eligible, t3micro - Free tier eligible). </span>|
-| 2 | Securely connect from your machine | Create and download the PEM key (ex., intro-to-BD.pem) and store it safely on your machine in your working directory. |
-| 3 | Allow external SSH access | Configure the EC2 security group: add an inbound SSH rule with source = My IP. |
-| 4 | Allow internal communication between nodes | Add another inbound rule in the same security group: All traffic with source = security group itself (so nodes can talk to each other). |
-| 5 | Obtain public IPs for SSH access | In AWS Console → EC2 → Instances → Under Public IPv4 address column, copy the public IP of each instance. These will be used to SSH into the cluster|
-| 6 | Obtain private IPs for inter-node communication | In AWS Console → EC2 → Instances → Networking tab, copy the Private IPv4 address of each instance. These will be used to populate /etc/hosts. |
-| 7 | Create SSH config file for convenience | On your local machine, create `~/.ssh/config` and populate it with your cluster nodes and PEM file. This allows you to SSH with just `ssh <node>`:
+| 1 | Create a cluster | <span style="background-color: lightblue">Launch 4 EC2 instances: 1 master + 3 slaves (Ubuntu Server AMI - Free tier eligible, t3micro - Free tier eligible).</span> |
+| 2 | Securely connect from your machine | <span style="background-color: #FFD580">Create and download the PEM key (ex., intro-to-BD.pem)</span> and <span style="background-color: lightgreen">store it safely on your machine in your working directory.</span> |
+| 3 | Allow external SSH access | <span style="background-color: #FFD580">Configure the EC2 security group: add an inbound SSH rule with source = My IP.</span> |
+| 4 | Allow internal communication between nodes | <span style="background-color: #FFD580">Add another inbound rule in the same security group: All traffic with source = security group itself (so nodes can talk to each other).</span> |
+| 5 | Obtain public IPs for SSH access | <span style="background-color: #FFD580">In AWS Console → EC2 → Instances → Under Public IPv4 address column, copy the public IP of each instance.</span> |
+| 6 | Obtain private IPs for inter-node communication | <span style="background-color: #FFD580">In AWS Console → EC2 → Instances → Networking tab, copy the Private IPv4 address of each instance. These will be used to populate /etc/hosts.</span> |
+| 7 | Create SSH config file for convenience | <span style="background-color: lightgreen">On your local machine, create `~/.ssh/config` and populate it with your cluster nodes and PEM file. This allows you to SSH with just `ssh <node>`:</span>
+
 ```bash
 Host master
     HostName <master-public-ip>
@@ -36,6 +38,7 @@ Host slave3
     User ubuntu
     IdentityFile ~/<working-dir>/intro-to-BD.pem
 ```
+
  Step | Goal | Action |
 |------|------|--------|
 | 8 | SSH into instances from your machine | Run `ssh master` (or `ssh slave1`, etc.) — thanks to the SSH config, you no longer need to type `-i intro-to-BD.pem`. |
