@@ -1,10 +1,14 @@
 # AWS EC2 Cluster Setup Guide
 
 Launch and configure a 4-node EC2 cluster (1 master + 3 slaves) with passwordless SSH access.
+* <span style = "background-color: #FFD580">AWS Management Console</span>
+* <span style = "background-color: lightgreen">AWS Management Console</span>
+* <span style = "background-color: lightblue">AWS Management Console</span>
+
 
 | Step | Goal | Action |
 |------|------|--------|
-| 1 | Create a cluster | Launch 4 EC2 instances: 1 master + 3 slaves (Ubuntu Server AMI - Free tier eligible, t3micro - Free tier eligible). |
+| 1 | Create a cluster | <span style="background-color: #FFD580"> Launch 4 EC2 instances: 1 master + 3 slaves (Ubuntu Server AMI - Free tier eligible, t3micro - Free tier eligible). </span>|
 | 2 | Securely connect from your machine | Create and download the PEM key (ex., intro-to-BD.pem) and store it safely on your machine in your working directory. |
 | 3 | Allow external SSH access | Configure the EC2 security group: add an inbound SSH rule with source = My IP. |
 | 4 | Allow internal communication between nodes | Add another inbound rule in the same security group: All traffic with source = security group itself (so nodes can talk to each other). |
